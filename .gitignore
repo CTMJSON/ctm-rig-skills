@@ -14,6 +14,7 @@ env.txt
 *secrets*.env
 *secret*.txt
 *credentials*
+cred*.*
 *.pem
 *.p8
 *.key
