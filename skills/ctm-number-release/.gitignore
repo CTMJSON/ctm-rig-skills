@@ -1,0 +1,10 @@
+# local working state — never commit
+ctm_release_work/
+*.log
+release_log.jsonl
+snapshot.json
+plan.json
+release_report.csv
+__pycache__/
+*.pyc
+.DS_Store

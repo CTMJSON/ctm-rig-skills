@@ -1,0 +1,37 @@
+{
+  "name": "ctm-voiceai-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that pulls CTM call transcripts and VoiceAI agent instructions so your assistant can review them and render a prompt-update HTML report, with OAuth2 login. No LLM API or key.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jason Smith <jason.smith@ctm.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CTMJSON/ctm-voiceai-mcp.git"
+  },
+  "homepage": "https://github.com/CTMJSON/ctm-voiceai-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/CTMJSON/ctm-voiceai-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "calltrackingmetrics",
+    "voiceai",
+    "call-analysis",
+    "prompt-review"
+  ],
+  "bin": {
+    "ctm-voiceai-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/sanitize.mjs && node test/smoke.mjs && node test/render.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.25.0"
+  }
+}

@@ -1,0 +1,32 @@
+# Secrets — never commit. See docs/SECRETS-POLICY.md
+.env
+.env.*
+*.env
+!config.env.example
+config.env
+config.local.*
+local.*
+tokens.json
+device.json
+env.txt
+*secrets*
+*credentials*
+*.pem
+*.p8
+*.key
+!.gitignore
+
+# Keychain exports / bulk dumps
+*.kcbk
+
+# Build + runtime artefacts
+node_modules/
+__pycache__/
+*.pyc
+out/
+runs/
+*.log
+.DS_Store
+
+# Skill install metadata (per-machine)
+source.json
