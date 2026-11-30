@@ -9,7 +9,10 @@ local.*
 tokens.json
 device.json
 env.txt
-*secrets*
+*secrets*.txt
+*secrets*.json
+*secrets*.env
+*secret*.txt
 *credentials*
 *.pem
 *.p8
