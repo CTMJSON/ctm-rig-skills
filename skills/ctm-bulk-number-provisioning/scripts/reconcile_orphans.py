@@ -15,17 +15,10 @@ for r in body:
     while len(r) < 15: r.append("")
 
 sheet_tpns = {r[7].strip() for r in body if r[7].strip()}
-sheet_nums = {r[8].strip() for r in body if r[8].strip()}
+sheet_nums = {prov.ten(r[8]) for r in body if r[8].strip()}
 
-# collect all account numbers
-acct = []; page = 1
-while True:
-    s, d = prov.req("GET", f"{prov.BASE}/numbers.json?per_page=250&page={page}")
-    ns = d.get("numbers") or []
-    if not ns: break
-    acct += ns
-    if not d.get("next_page"): break
-    page += 1
+# collect all account numbers (100 rows per page; follow next_page)
+acct = prov.page_all("numbers", "numbers")
 
 orphans = [n for n in acct if n["id"] not in sheet_tpns]
 print(f"account={len(acct)} sheet={len(sheet_tpns)} orphans={len(orphans)}")
@@ -35,8 +28,8 @@ for n in orphans:
 plan = []
 for n in orphans:
     num = n.get("number", "")
-    if num in sheet_nums: continue
-    ac = num[2:5]
+    if prov.ten(num) in sheet_nums: continue
+    ac = prov.ten(num)[:3]
     cand = [r for r in body if not r[7].strip() and r[2].strip() == ac and r[2].strip() not in TF]
     if not cand:
         print(f"  {num}: no blank row for {ac} - release it or assign manually")
