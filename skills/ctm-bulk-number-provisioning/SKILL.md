@@ -157,8 +157,24 @@ Try each in order; fall through to the next when stock is empty.
 ## Scheduling
 
 Run every 1–2 hours for a bounded window. `backfill.py --retry --interval 7200
---deadline 'YYYY-MM-DD HH:MM'` does this in-process. Add a **lock file** so
-overlapping runs skip cleanly.
+--deadline 'YYYY-MM-DD HH:MM'` does this in-process for a foreground run. For a
+job that must outlive the terminal, use the LaunchAgent template
+`scripts/com.example.backfill907.plist` plus `scripts/scheduled-backfill.sh`.
+
+Use **`StartCalendarInterval`, not `StartInterval`**. An interval job stopped
+firing after two runs while `launchctl list` still showed it loaded with exit 0
+and an empty error log — a silent stop that looks exactly like "no inventory yet".
+After installing, prove the schedule fires: the `runs` counter from `launchctl
+print gui/$(id -u)/<label>` must increment at the expected time, not just at load.
+
+
+One pass per fire. The wrapper owns the lock, the deadline and the stop-once-filled
+check, so a schedule change never requires editing the plist.
+
+launchd does not inherit the login environment. The plist must set `PATH` and
+`HOME`, and pass `CTM_ACCOUNT_ID` / `CTM_SHEET`. The credential itself is read
+from the login keychain at runtime; if macOS prompts for keychain access on the
+first background read, the pass blocks and the job silently does nothing.
 
 ```bash
 LOCK=".backfill.lock"
@@ -193,6 +209,8 @@ Reconcile by matching area code + source to a blank row, then run `configure()`.
 | `scripts/ctm_buy.py` | HTTP + retry + paging + carrier-A search + buy |
 | `scripts/provision.py` | The five steps, idempotent |
 | `scripts/backfill.py` | Buy for all blank rows (`--dry-run`, `--codes`, `--retry`, `--create-source`) |
+| `scripts/scheduled-backfill.sh` | One scheduled pass: lock, deadline, one log line per pass |
+| `scripts/com.example.backfill907.plist` | LaunchAgent template (`StartCalendarInterval`) |
 | `scripts/verify_all_dial.py` | Audit for duplicate dial entries |
 | `scripts/reconcile_orphans.py` | Adopt orphaned numbers |
 

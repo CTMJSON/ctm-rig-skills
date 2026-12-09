@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template: install to ~/Library/LaunchAgents/com.<you>.backfill.plist
+
+     Replace __ACCOUNT_ID__, __SCRIPT_DIR__ (absolute path to this scripts/
+     dir) and __YOUR_LABEL__ before installing. Then:
+
+       plutil -lint ~/Library/LaunchAgents/com.__YOUR_LABEL__.plist
+       launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.__YOUR_LABEL__.plist
+       launchctl print gui/$(id -u)/com.__YOUR_LABEL__ | grep -E 'runs|last exit'
+
+     Use StartCalendarInterval, not StartInterval: an interval job in the field
+     stopped firing after two runs while `launchctl list` still reported it
+     loaded and last exit 0. Explicit hours keep firing.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.__YOUR_LABEL__.backfill</string>
+
+    <!-- One bounded pass per fire; the wrapper owns the lock and the deadline. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>__SCRIPT_DIR__/scheduled-backfill.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__SCRIPT_DIR__</string>
+
+    <!-- launchd does not inherit the login environment, and the credential is
+         read from the login keychain at runtime: PATH and HOME are required. -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin</string>
+        <key>HOME</key>
+        <string>__HOME__</string>
+        <key>CTM_ACCOUNT_ID</key>
+        <string>__ACCOUNT_ID__</string>
+        <key>CTM_SHEET</key>
+        <string>__SCRIPT_DIR__/sheet.csv</string>
+    </dict>
+
+    <!-- EnvironmentVariables cannot read the environment: the wrapper reads the
+         Keychain itself. Pass nothing but the account id and sheet path above. -->
+
+    <!-- Every even hour. Runs outside this window are a wrapper concern, not a
+         scheduler concern, so a schedule change never requires a reload. -->
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>4</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
+        <dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>0</integer></dict>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>__SCRIPT_DIR__/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>__SCRIPT_DIR__/logs/launchd.err.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <!-- The pass exits by design; do not spin-restart it. -->
+    <key>KeepAlive</key>
+    <false/>
+</dict>
+</plist>

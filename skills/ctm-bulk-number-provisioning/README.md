@@ -54,6 +54,23 @@ python3 scripts/reconcile_orphans.py --dry-run   # adopt numbers missing from th
 ./scripts/leak-guard.sh                          # credential-leak regression check
 ```
 
+## Scheduled runs
+
+For inventory that appears hours or days later, install the LaunchAgent template so
+the job outlives the terminal:
+
+```bash
+cp scripts/com.example.backfill907.plist ~/Library/LaunchAgents/com.you.backfill.plist
+# replace __ACCOUNT_ID__, __SCRIPT_DIR__, __HOME__, __YOUR_LABEL__, then:
+plutil -lint ~/Library/LaunchAgents/com.you.backfill.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.you.backfill.plist
+```
+
+Use `StartCalendarInterval`, not `StartInterval` — an interval job in the field stopped
+firing after two runs with an empty error log. Verify the `runs` counter increments at
+the expected time, not just at load. `scripts/scheduled-backfill.sh` handles the lock,
+the deadline and the stop-once-filled check.
+
 ## Read this first
 
 `reference/api-gotchas.md` records the request shapes and pagination rules that are not
