@@ -17,6 +17,7 @@ reports**.
 | [`skills/ctm-bulk-number-provisioning`](skills/ctm-bulk-number-provisioning) | Buy and configure CTM tracking numbers at scale from a spreadsheet (dozens → thousands), including multi-day backfill and reconciliation. |
 | [`skills/ctm-dni-triage`](skills/ctm-dni-triage) | Diagnose dynamic number insertion: numbers not swapping, calls unattributed, `t.js` not loading, script blocked by consent, stale `tel:` links. |
 | [`skills/ctm-lambda`](skills/ctm-lambda) | Write, review, or debug CTM Lambda functions (Flows > Lambdas): `context.done`, `context.ctm.*`, `http_get/post`, routing, CRM integrations. |
+| [`skills/ctm-linear-projects`](skills/ctm-linear-projects) | Read Linear projects and their context — overview Markdown, documents, external links, milestones, updates, and project issues — directly from the Linear GraphQL API. |
 | [`skills/ctm-multi-mcp`](skills/ctm-multi-mcp) | Multi-account, read-only CTM data extraction from the terminal: call exports, disposition/crosstab/series reports, and number/agent/queue/voice-bot inventories across sub-accounts. |
 | [`skills/ctm-number-release`](skills/ctm-number-release) | Bulk release/decommission tracking numbers from a CSV, with settings snapshots, resume support, and verification. **Destructive — read before use.** |
 | [`skills/ctm-voiceai-prompt-review`](skills/ctm-voiceai-prompt-review) | Analyze a VoiceAI agent's real call transcripts against its live instructions and produce prioritized, paste-ready prompt updates plus an HTML report. |
