@@ -20,6 +20,7 @@ reports**.
 | [`skills/ctm-multi-mcp`](skills/ctm-multi-mcp) | Multi-account, read-only CTM data extraction from the terminal: call exports, disposition/crosstab/series reports, and number/agent/queue/voice-bot inventories across sub-accounts. |
 | [`skills/ctm-number-release`](skills/ctm-number-release) | Bulk release/decommission tracking numbers from a CSV, with settings snapshots, resume support, and verification. **Destructive — read before use.** |
 | [`skills/ctm-voiceai-prompt-review`](skills/ctm-voiceai-prompt-review) | Analyze a VoiceAI agent's real call transcripts against its live instructions and produce prioritized, paste-ready prompt updates plus an HTML report. |
+| [`skills/ctm-ruth-cause-analysis`](skills/ctm-ruth-cause-analysis) | Ruth Cause Analysis (RCA) Buddy: evidence-backed A2P 10DLC / Toll-Free SMS opt-in website audits (sms-optin-audit-mcp), rendered verification, reconciled HTML report. **No CTM credential needed.** |
 
 Supporting docs:
 
@@ -28,6 +29,24 @@ Supporting docs:
 - [`docs/ADDING-A-SKILL.md`](docs/ADDING-A-SKILL.md) — conventions for contributing a new skill.
 
 ---
+
+## Install a single skill from this repo (agent-friendly)
+
+If someone hands you this repo URL and says **"install the Ruth Cause Analysis skill"**
+(or "install RCA Buddy"):
+
+```bash
+git clone https://github.com/CTMJSON/ctm-rig-skills ~/src/ctm-rig-skills
+~/src/ctm-rig-skills/scripts/install.sh ctm-ruth-cause-analysis
+~/Library/Application\ Support/CTMChat/skills/ctm-ruth-cause-analysis/scripts/install-requirements.sh
+```
+
+Then reload the local LLM client (Chatbox / Claude Code / Codex / pi). The skill named
+`ctm-ruth-cause-analysis` and the `sms-optin-audit` MCP are ready; try
+"Audit https://example.com for SMS opt-in readiness, brand Example Co."
+
+Alias note: the capability is **Ruth Cause Analysis (RCA) Buddy** — `ctm-ruth-cause-analysis`.
+No CTM credential is used for the website audit.
 
 ## Install
 
@@ -46,6 +65,17 @@ git clone <this-repo> ~/src/ctm-rig-skills
 The installer copies each skill to
 `~/Library/Application Support/CTMChat/skills/<skill>/` and refuses to copy ignored
 or secret-looking files. Re-run it after pulling to update.
+
+### Skills with an MCP dependency
+
+`ctm-ruth-cause-analysis` also needs the `sms-optin-audit` MCP server. Install it once:
+
+```bash
+~/Library/Application\ Support/CTMChat/skills/ctm-ruth-cause-analysis/scripts/install-requirements.sh
+```
+
+That clones `CTMJSON/sms-optin-audit-mcp` to `~/src/sms-optin-audit-mcp`, installs its
+deps + Chromium, and registers it with Claude Code and Codex. No CTM key is needed.
 
 ### Keep them in sync
 

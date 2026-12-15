@@ -1,0 +1,18 @@
+{
+  "reconciled": {
+    "overturn": [
+      {
+        "match": "Privacy policy sharing language",
+        "not_assessed": true,
+        "why": "Terms/Privacy did not render (iframe content unavailable) \u2014 not assessed."
+      },
+      {
+        "match": "Terms: carrier non-liability clause",
+        "not_assessed": true,
+        "why": "Terms \u00a722 did not render (iframe content unavailable) \u2014 not assessed."
+      }
+    ],
+    "manual_findings": [],
+    "fixes": []
+  }
+}
