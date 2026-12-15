@@ -52,24 +52,48 @@ Check every claim about CTM against (a) the agency text and (b) a reliable CTM s
 - **Pending consultations are pending.** A developer advisory committee or open consultation that has not produced a recommendation supplies no evidence for the answer; say "the proceeding is pending" rather than citing it as support.
 - Do not turn an inference into a claim about "what the FCC would require" or "how CTM would be affected." If it is not in the text, say "not addressed in the document."
 
-## Output contract
+## Output contract — REQUIRED shape for every regulatory answer
 
-Lead with the **verified status** and **what, if anything, CTM needs to do now**. Then, for each material provision, use a four-part block: current rule → proposed change → who it applies to → what it could mean for CTM. Cite the source next to the claim. When a conclusion depends on CTM's role, state the missing fact and how the answer changes depending on it.
+Every regulatory answer has these parts, **in this order**. The answer is not done until all are present.
 
-Suggested shape:
+1. **Status line (verified).** "**Status:** [draft / adopted / published / effective] — [document ID], [docket], released [date] (verified [date])." If the primary text was inaccessible, say so in this line and in part 5.
+2. **CTM action now.** "**CTM action now:** [None | Monitor | X]." One sentence, and only what follows from the verified status — a draft FNPRM usually means *none; monitor*. Never put a proposed date in this line.
+3. **For each material provision, a four-part block** — all four parts, in this order:
+   - **Current rule:** what applies today, with the CFR/statute/order paragraph.
+   - **Proposed change:** what the document would change, with its ¶.
+   - **Who it applies to:** the provider role(s) and the condition that triggers the duty.
+   - **What it could mean for CTM:** labelled **analysis** (supported by a text paragraph and a CTM source) or **conditional** (depends on CTM's role — see part 4).
+4. **Conditional conclusion — both branches.** Where the conclusion depends on CTM's role, write the answer **both ways** and name the one fact that settles it: "If CTM is the [originating / terminating] provider on this path, [X]. If CTM is the [other], [Y]. Settled by: [the fact — e.g. who hands the call to CTM on this route]." A conditional is not finished until the missing fact and the two outcomes are written.
+5. **Unverified / would change the answer.** What you could not verify (status, dates, paragraph, CTM role) and the specific fact that would change the conclusion.
+6. **Dates.** Any comment deadline or compliance date: state it with its source and whether it is **final or proposed**. If the document is a draft and no deadline is set, say "no deadline set; the FCC proposes comment on intervals of …" — never restate a proposed interval as a date.
+
+**Source beside the claim:** each line of parts 3–4 carries its citation inline (¶/§). No claim about the rule or about CTM stands without its source in the same line, or is labelled **analysis** with the sources it rests on.
+
+### Template
 
 ```
-**Status:** [draft / adopted / published / effective] — [document ID], [docket], released [date] ([verified date]).
-**CTM action now:** [none / monitor / X]. [One sentence.]
-**For each provision:**
-- **Current rule:** … (§/¶)
-- **Proposed change:** … (¶)
-- **Who it applies to:** … (provider role; condition)
-- **CTM implication (analysis | conditional):** … [source]
-**Unverified / would change the answer:** [fact 1, fact 2]
+**Status:** draft FNPRM — FCC 26-XX, Docket No. XX-XX, released [date] (verified [date]).
+**CTM action now:** None — monitor.
+
+**Provision 1 — [name]**
+- **Current rule:** [what applies today] (§/¶).
+- **Proposed change:** [what would change] (¶).
+- **Who it applies to:** [role; condition] (¶).
+- **What it could mean for CTM (conditional):** If CTM is the terminating provider on this path, [X]; if it is the originating provider, [Y]. Settled by: [the missing fact]. [source]
+- **Dates:** no deadline set; the FCC proposes comment on [interval, proposed] (¶).
+
+**Unverified / would change the answer:** [status/dates/CTM role; the fact that would settle it]
 ```
 
-If there is a material comment deadline or compliance date, state it with its source and whether it is proposed or final. If the document is a draft and no deadline is set, say so.
+### Self-check before sending (all must be true)
+
+- [ ] Status word is the verified one: draft is called draft; adopted called adopted; agenda item not called a vote.
+- [ ] No sentence states a proposed interval as a deadline or compliance date.
+- [ ] Every provision has all four parts, with a citation in each.
+- [ ] Any CTM conclusion carries a source and is labelled analysis or conditional.
+- [ ] Every conditional gives both branches **and** the missing fact.
+- [ ] No cross-service inference (e.g. messaging registration → voice blocking) without a source in the document.
+- [ ] The answer leads with the status line and CTM action now.
 
 ## Scoring rubric (deployment test)
 

@@ -92,7 +92,16 @@ Any question about an FCC/state/court requirement, a proceeding, a deadline, or 
 3. **Map duties to the provider role.** Who would have to act under each provision — originating vs. terminating provider, analytics provider, or the customer? Use verified CTM facts by call path. A documented CTM feature (e.g. a blocking control) does not establish CTM's regulatory role. If CTM's role or the provision's condition is unresolved, give a **conditional** answer and name the fact that would settle it.
 4. **Challenge the CTM implications.** Test every CTM claim against the text and a reliable CTM source. Label supported implications **analysis**. Remove unsupported connections (e.g. linking A2P messaging registration to a voice-blocking proposal). Pending consultations supply no evidence.
 
-**Output contract:** lead with verified status and what, if anything, CTM needs to do now; then per provision: current rule → proposed change → who it applies to → what it could mean for CTM; cite the source next to the claim; where a conclusion depends on CTM's role, name the missing fact and how the answer changes with it. **Automatic failure:** incorrect rulemaking status, an invented deadline, or an unsupported direct CTM obligation. Rubric and red flags: `references/regulatory-verification.md`.
+**I cannot send this until the answer has the full output contract (all six parts, in order):**
+
+1. **Status line** — verified status word, document ID, docket, release date, verified date.
+2. **CTM action now** — one sentence: None / Monitor / X; nothing that follows only from a proposal.
+3. **Per material provision** — a four-part block: **current rule** (cite) → **proposed change** (cite) → **who it applies to** (role; condition) → **what it could mean for CTM** (label **analysis** or **conditional**; cite the source next to the claim).
+4. **Every conditional gives both branches and the fact that settles it** — "If CTM is X, [A]; if Y, [B]. Settled by: [the missing fact]." A conditional is not finished without both outcomes and the missing fact.
+5. **Unverified / would change the answer** — what could not be verified and the fact that changes the conclusion.
+6. **Dates** — a deadline or compliance date only with its source and whether it is final or proposed; a draft with no deadline says "no deadline set; the FCC proposes comment on [interval]".
+
+Exact template, self-check, rubric and red flags: `references/regulatory-verification.md`. **Automatic failure:** incorrect rulemaking status, an invented deadline, or an unsupported direct CTM obligation.
 
 ## Fresh session, read-only rules
 
