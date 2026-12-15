@@ -111,6 +111,8 @@ Reconciled output order: readiness conclusion scoped to assumed/confirmed route 
 
 ## Source registry — select by question
 
+For any regulatory question (FCC/state/court/proceeding/CTM impact), run the four checks in `regulatory-verification.md` first: verify the document and its status, compare the proposal with the current rule, map duties to the provider role, and challenge the CTM implications. The registry below tells you which source to open.
+
 An index page is a discovery aid. Open the individual rule, policy, filing or CTM article before citing a substantive claim. Store source family, authority type, jurisdiction, route/service, URL, last successful retrieval, publication/effective date where available, and an exact section locator. Keep dated editions so past reports remain explainable. Label guidance separately from federal law.
 
 | Question | Sources to open | How to use them |
