@@ -85,7 +85,11 @@ Fix language per rule is in `references/rule-reference.md`.
 
 ## Regulatory questions — verify before assessing CTM impact
 
-Any question about an FCC/state/court requirement, a proceeding, a deadline, or "what does this mean for CTM" gets the **regulatory verification check** in `references/regulatory-verification.md` **before** the answer states what the rule requires or how CTM is affected. Four checks, in order:
+Any question about an FCC/state/court requirement, a proceeding, a deadline, or "what does this mean for CTM" gets the **source registry first**, then the **regulatory verification check** in `references/regulatory-verification.md` **before** the answer states what the rule requires or how CTM is affected.
+
+**Step 0 — pick sources from the registry.** Open `references/source-registry.md`, find the row in its **Question-to-source guide** that matches the employee's question, open the named document, and use "Which source for which check" in `regulatory-verification.md` (document/status → FCC text + ECFS + FR; current rule → eCFR + the order being amended; provider role → CTM product docs + provider program guide; CTM implications → dated CTM source + the text ¶). Match jurisdiction, date, channel, sender, purpose and provider route first; if the route is unknown, state the condition. Never cite the index itself; a ChatGPT Space/Library pointer needs authorized access and, if unreadable, is an explicit gap.
+
+Four checks, in order:
 
 1. **Verify the document and its status.** Open the agency's primary text. Record document ID, docket(s), release date, and status as of the answer date (draft / adopted / Federal Register published / effective / pending comment / on appeal). Cite the paragraphs. If inaccessible, name what remains unverified. A draft FNPRM is a proposal — proposed comment intervals ("30 and 60 days after publication") are **not deadlines or compliance dates**.
 2. **Compare the proposal with the current rule.** For each material provision: what applies today (cite), what would change (cite), and what the agency asks for comment on. Do not let "would shorten the deadline" become "there is a 30-day deadline."
@@ -110,6 +114,7 @@ Start each review in a fresh browser context; inspect the checkbox's initial sta
 ## References
 
 - `references/regulatory-verification.md` — the four regulatory verification checks, output contract, scoring rubric, and red flags for any FCC/state/court/CTM-impact answer.
+- `references/source-registry.md` — the full RCA Buddy source registry (~350 sources, compiled 2026-12-16): Question-to-source guide, CTM product/carrier, federal, state/DC, courts, international, industry. Open the named document; don't cite the index.
 - `references/rule-reference.md` — full rule table, root-cause groups, unverified claims, MCP tool schemas, audit checklist, report structure, manual review criteria, and the **source registry** (which source to open for CTM, provider, industry, FCC, state/country, court, and CTM-product questions).
 - `scripts/report_to_html.py` — render the MCP markdown report as a self-contained CTM-styled HTML artifact from resolved findings (no network, no external assets).
 - `scripts/inspect_page.mjs` — read-only rendered-browser evidence: forms/steps, untouched checkbox state, required markers, inline-vs-footer links with redirects, iframe text, multi-step boundary.

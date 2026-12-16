@@ -111,21 +111,17 @@ Reconciled output order: readiness conclusion scoped to assumed/confirmed route 
 
 ## Source registry — select by question
 
-For any regulatory question (FCC/state/court/proceeding/CTM impact), run the four checks in `regulatory-verification.md` first: verify the document and its status, compare the proposal with the current rule, map duties to the provider role, and challenge the CTM implications. The registry below tells you which source to open.
+The **full RCA Buddy source registry** (compiled 2026-12-16, ~350 linked sources) lives in **`source-registry.md`** next to this file. Start with its **Question-to-source guide** (row per employee question → sources to open → instructions), then open the individual link tables: CTM product/carrier/signup, internal & example-site, U.S. federal rules/proceedings/calendars, state & DC, courts/litigation/commentary, international authorities, industry/advocacy/media. Use it for every regulatory research question — not just website audits.
 
-An index page is a discovery aid. Open the individual rule, policy, filing or CTM article before citing a substantive claim. Store source family, authority type, jurisdiction, route/service, URL, last successful retrieval, publication/effective date where available, and an exact section locator. Keep dated editions so past reports remain explainable. Label guidance separately from federal law.
+**Rules for using the registry**
 
-| Question | Sources to open | How to use them |
-|---|---|---|
-| What is CTM asking the customer to submit? | CTM A2P Campaign Guide and Examples (calltrackingmetrics.zendesk.com/hc/en-us/articles/15819191005965-A2P-Campaign-Guide-and-Examples) · CTM 10DLC approval requirements (…/articles/19536194298893-A2P-10DLC-Campaign-Approval-Requirement) | Trust Center workflow, examples, customer's next action. Check the provider's current instructions when they differ. |
-| What does this messaging provider review? | Twilio Messaging Policy (twilio.com/en-us/legal/messaging-policy) · 10DLC campaign onboarding (help.twilio.com/hc/en-us/articles/11847054539547) · US/Canada toll-free verification (twilio.com/docs/messaging/compliance/toll-free/console-onboarding) · Twilio error dictionary (twilio.com/docs/api/errors) | Select the guide for the confirmed route/use case. Use the actual rejection, if supplied, to look up a code. Never predict a rejection code from website text. For another provider or short code, load that program's guidance first. |
-| What is an industry best practice? | CTIA Messaging Principles and Best Practices, May 2023 edition (api.ctia.org/…/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf) | Consumer expectations, calls to action, opt-in records, opt-out handling. Record edition/section; check for a successor; label as guidance, not law. |
-| Which U.S. requirement applies, and when? | 47 CFR § 64.1200 (ecfr.gov) · FCC ECFS (fcc.gov/ecfs) · Federal Register API · GovInfo · FTC Legal Library · Congress.gov | Search by docket/document number. Read the actual provision/order/notice. Track comment date, effective date, waiver, extension, and court stay independently. |
-| What changes by state or country? | usa.gov state directory · CRTC · Ofcom · ICO · EUR-Lex · ACMA | Route by jurisdiction; follow to operative text; record what was actually checked. Holidays: distinguish office closure from a restriction on a class of calls. |
-| What did a court decide? | uscourts.gov records · PACER · CourtListener API · TCPA World | Use commentary/indexes for discovery; cite the order and passage. Record court, jurisdiction, posture, date, later history. |
-| How does this apply to CTM recording, tracking or contracts? | CTM call settings (Zendesk article 6520061307533) · CTM cookie classification/consent (Zendesk article 44820096372365) · CTM Legal (ctm.com/legal) | Keep documented product behavior, customer configuration, contract terms and legal interpretation distinct. A public site shows a decline button appeared; capture timing needs separate authorized evidence. |
-| Who said this, and what did they actually do? | REACH formal comments (reachmbc.com/formal-comments) · CTM participation records · CR&R weekly reports in Basecamp | Keep personal input, draft, internal approval, organization position and filed submission distinct; require a dated record for each status. |
-| Where else can researchers find leads? | ActiveProspect Knowledge Base (support.activeprospect.com) · DNC.com FAQs (dnc.com/faq) | Vendor docs for their own features, as a lead to original sources. A consent-certificate product description cannot establish consent for a lead. |
+1. **Match first:** jurisdiction, date, channel, sender, purpose, and provider route. If the route is unknown, state the condition and answer the part the evidence supports.
+2. **Open the individual document** (rule paragraph, order, notice, policy, CTM article) before relying on any substantive claim; an index page is only a discovery aid. Check for later amendments, stays, effective dates and appellate history.
+3. **Record** publisher, exact document and section, original URL, publication date, date checked, access outcome, and the fact supported. Use a later official correction where it covers the same claim; explain unresolved conflicts.
+4. **Access rights:** an inaccessible source stays an explicit gap; a ChatGPT Space/Library link is a pointer, not a local feed. Research permission does not authorize publication, enrollment, submissions, or sending messages.
+5. **Authority order:** law (operative text) → provider program policy / CTM workflow → rendered behavior / authorized account evidence → dated commentary and vendor docs as leads only. Verify legal claims against the original.
+
+For any regulatory question that leads to a CTM impact assessment, run the four checks in `regulatory-verification.md` first (verify document + status, compare current rule, map to provider role, challenge CTM implications) — the registry tells you where to look; the verification file tells you what to verify.
 
 ### Evidence record fields (keep per page + form/branch + check)
 

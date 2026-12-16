@@ -1,8 +1,19 @@
 # Regulatory verification check (before any CTM impact assessment)
 
-Use this for **any** regulatory question — FCC rulemakings, dockets, orders, state laws, court decisions — before the answer says what the rule requires or how CTM is affected.
+Use this for **any** regulatory question — FCC rulemakings, dockets, orders, state laws, court decisions — before the answer says what the rule requires or how CTM is affected. **Pick the source with `source-registry.md`** (the full RCA Buddy registry, Question-to-source guide, ~350 links): match the employee's question to the row, open the named document, never cite the index.
 
 **Core principle:** a proposal is not a rule, a docket is not a decision, and a product feature is not a regulatory role. Verify the document and its status, compare the proposal with the rule in force, map the duty to the provider who would have to act, then challenge every CTM claim. An unsupported "CTM will have to…" is a failure even when the proceeding is identified correctly.
+
+## Which source for which check
+
+| Check | Open | Don't rely on |
+|---|---|---|
+| 1. Document and status | FCC item text (docs.fcc.gov PDF), FCC ECFS docket, Federal Register (publication, comment dates), GovInfo | News coverage, TCPA World posts, an agenda/Sunshine notice as if voted |
+| 2. Current rule vs proposal | eCFR for 47 CFR § 64.1200 (and other operative rules), the Final Rule / previous Order being amended, FCC ECFS for later orders/stays | The draft's own summary of current law; an outdated summary; a vendor page |
+| 3. Provider role | CTM product docs (call settings, SMS enablement, number type), CTM Legal / applicable agreement, the provider's program guide (Twilio 10DLC / toll-free), CTIA guidance for industry practice | Treating a CTM feature as a classification; an unconfigured account as evidence |
+| 4. CTM implications | A dated CTM source for the feature, CTM Legal, a verified internal fact; the text paragraph you cite | Pending consultations, advisory committees, unfinished proceedings, unrelated service rules, internal drafts |
+
+Registry sections: Question-to-source guide → CTM product/carrier/signup → Internal & example-site → U.S. federal rules/proceedings/calendars → State & DC → Courts/litigation/commentary → International authorities → Industry/advocacy/media.
 
 ## The four checks
 

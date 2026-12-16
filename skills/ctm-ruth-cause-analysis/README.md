@@ -24,8 +24,14 @@ inline links at the point of consent) before anything is sent to a customer.
   Findings the crawl got wrong are shown as "corrected after manual verification"; checks
   whose evidence is unavailable are shown as "not assessed" — never as confirmed failures.
 - **Reference library** — `references/rule-reference.md`: full 18-rule table + fixes,
-  root-cause groups, unverified claims never to cite, the manual review criteria, and the
-  source registry (CTM, Twilio, CTIA, FCC/eCFR, state/country, courts).
+  root-cause groups, unverified claims never to cite, the manual review criteria.
+- **Source registry** — `references/source-registry.md`: the full RCA Buddy registry
+  (~350 sources, compiled 2026-12-16): Question-to-source guide, CTM product/carrier,
+  internal, U.S. federal rules/proceedings/calendars, state & DC, courts, international
+  authorities, industry. Use it to pick sources for any regulatory question.
+- **Regulatory verification** — `references/regulatory-verification.md`: the four checks
+  (document + status; proposal vs current rule; duty → provider role; challenge CTM
+  implications), the required six-part answer shape, scoring rubric and red flags.
 
 ## Install
 

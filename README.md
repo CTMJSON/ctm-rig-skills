@@ -21,7 +21,7 @@ reports**.
 | [`skills/ctm-multi-mcp`](skills/ctm-multi-mcp) | Multi-account, read-only CTM data extraction from the terminal: call exports, disposition/crosstab/series reports, and number/agent/queue/voice-bot inventories across sub-accounts. |
 | [`skills/ctm-number-release`](skills/ctm-number-release) | Bulk release/decommission tracking numbers from a CSV, with settings snapshots, resume support, and verification. **Destructive — read before use.** |
 | [`skills/ctm-voiceai-prompt-review`](skills/ctm-voiceai-prompt-review) | Analyze a VoiceAI agent's real call transcripts against its live instructions and produce prioritized, paste-ready prompt updates plus an HTML report. |
-| [`skills/ctm-ruth-cause-analysis`](skills/ctm-ruth-cause-analysis) | Ruth Cause Analysis (RCA) Buddy: evidence-backed A2P 10DLC / Toll-Free SMS opt-in website audits (sms-optin-audit-mcp), rendered verification, reconciled HTML report, and the regulatory verification check for FCC/state/court CTM-impact answers. **No CTM credential needed.** |
+| [`skills/ctm-ruth-cause-analysis`](skills/ctm-ruth-cause-analysis) | Ruth Cause Analysis (RCA) Buddy: evidence-backed A2P 10DLC / Toll-Free SMS opt-in website audits (sms-optin-audit-mcp), rendered verification, reconciled HTML report, the regulatory verification check for FCC/state/court CTM-impact answers, and the full RCA Buddy source registry (~350 sources). **No CTM credential needed.** |
 
 Supporting docs:
 
