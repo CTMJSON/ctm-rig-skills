@@ -34,6 +34,13 @@ Two sources, two questions:
 - **Read-only.** It never modifies Salesforce or CTM, and never sends a
   credential anywhere.
 
+## How a rep uses it
+
+No Terminal needed — the rep hands `SKILL.md` to CTMChat and the assistant
+does the setup: if the `ctm` CLI is missing it installs it
+(`curl -fsSL https://cli.ctm.com/install.sh | sh`), runs `ctm auth login` (the
+rep clicks in the browser), then follows the skill.
+
 ## Requirements
 
 - **Read-only Salesforce tools** (e.g. `salesforce_read` → `soqlQuery`). The
