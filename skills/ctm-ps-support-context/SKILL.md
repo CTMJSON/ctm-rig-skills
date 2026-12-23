@@ -10,26 +10,23 @@ does their CTM account actually have configured?" — **read-only**, in one pass
 
 ## One-time setup — the `ctm` CLI
 
-The CTM config half needs the `ctm` CLI. If it is missing, ask the agent to
-install it (public repo, no credentials in the URL):
-
-**https://github.com/calltracking/ctm-cli**
-
-Fastest on macOS/Linux (no sudo, no Gatekeeper prompt):
+The CTM config half needs the `ctm` CLI. **The assistant installs it** — the
+rep should never have to open Terminal. If `ctm` is missing, run:
 
 ```bash
 curl -fsSL https://cli.ctm.com/install.sh | sh
 ```
 
-or with Homebrew:
+(public repo https://github.com/calltracking/ctm-cli, no credentials in the
+URL; no sudo, no Gatekeeper prompt). If `curl | sh` is unavailable, use
+Homebrew: `brew install calltracking/tap/ctm` then
+`xattr -dr com.apple.quarantine "$(brew --prefix)/Caskroom/ctm"`.
 
-```bash
-brew install calltracking/tap/ctm
-xattr -dr com.apple.quarantine "$(brew --prefix)/Caskroom/ctm"
-```
-
-Then authenticate once: `ctm auth login` (browser sign-in, 1 h token) or set
-`CTM_API_TOKEN`. Check with `ctm auth check`.
+Then authenticate: run `ctm auth login` — it opens the browser for the rep to
+sign in (one click if they're already signed in to CTM; you may need to run
+`ctm auth login --no-browser` and hand the rep the URL). Verify with
+`ctm auth check`. If the rep can't sign in right now, say so and give the
+Salesforce half of the answer.
 
 Do the Salesforce half first — it needs no install, so the agent still gets the
 project context if the CLI is missing.
@@ -245,13 +242,13 @@ whole response object). `--json` prints machine-readable output.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `ctm: error: the token from ctm auth login expired` | GraphQL login token is 1 h | `ctm auth login` (browser) or `CTM_API_TOKEN` |
+| `ctm: error: the token from ctm auth login expired` | GraphQL login token is 1 h | Run `ctm auth login` yourself — it opens the browser for the rep to sign in; or have the rep set `CTM_API_TOKEN`; then re-run |
 | `CTM_NOT_FOUND` on the account id | Wrong id — that's the SF Account, not the CTM account | Use the CTM sub-account id (`resolve-ctm`) |
 | Config reads return tiny/odd numbers for the named account | You passed the **agency** id, which is a different CTM account | `resolve-ctm --id <agency>` → use the sub-account id |
 | Agency has >1 sub-account and project doesn't name one | SF Project doesn't carry the sub-account id | `ctm accounts list --agency-id <agency>`; match the project/account name; check each and report per account |
 | `ctm account view` fails on `currentBalance` | CLI 0.6.1 older than live schema | Use `ctm account agency view` + `ctm accounts list --agency-id` |
 | Project name differs from Account name | Brand name vs legal entity | Same account id; note both, don't invent a second customer |
-| `ctm` not found | CLI not on PATH | Install from https://github.com/calltracking/ctm-cli — one-liner: `curl -fsSL https://cli.ctm.com/install.sh | sh` (or `brew install calltracking/tap/ctm`), then `ctm auth login` |
+| `ctm` not found | CLI not on PATH | You install it: `curl -fsSL https://cli.ctm.com/install.sh \| sh` (public repo https://github.com/calltracking/ctm-cli) or `brew install calltracking/tap/ctm`, then run `ctm auth login`; still give the Salesforce half |
 | No `Onboarding__c` rows | No paid project now (maybe historical) | Check `Legacy_Project__c`; report "no paid project" |
 | `integrations ... view` returns `NOT_CONNECTED` | integration not linked | That's the "has not" answer |
 | Several Project rows | Multiple engagements | Show all, newest first; flag the current one |
