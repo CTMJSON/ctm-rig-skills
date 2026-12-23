@@ -153,9 +153,11 @@ Do not assume other CTM skills/tools (e.g. `ctm exec`, the v1 REST wrappers)
 are available to support agents. Everything in this skill works from the
 `ctm` CLI subcommands below (`ctm accounts list`, `ctm account ... list/view`).
 
-Known CLI gotcha: the installed `ctm` binary (0.6.1) is older than the live
+Known CLI gotcha: an old `ctm` binary (e.g. 0.6.1) is older than the live
 schema — `ctm account view` fails on `currentBalance` and `lead-reactors`
-can return `Access denied`. For account basics use the plain CLI:
+can return `Access denied`. Run `ctm version`; if it is old, update it
+(`curl -fsSL https://cli.ctm.com/install.sh | sh`, then make sure the new
+one is what `which ctm` finds). If you cannot update it, use the plain CLI:
 
 ```bash
 ctm account agency view <account_id>                 # agency it sits under
@@ -192,8 +194,8 @@ Or run the commands yourself. Each is `ctm account <cmd> <account_id>`:
 
 Account basics: `ctm account agency view <id>` (its agency) and
 `ctm accounts list --agency-id <agency>` (name + ids of the sub-accounts).
-`ctm account view <id>` works on a CLI build matching the live schema; 0.6.1
-fails on `currentBalance`. Plan feature flags:
+`ctm account view <id>` works on a current CLI build (0.26.0+); an old 0.6.1
+fails on `currentBalance` — update it. Plan feature flags:
 `ctm account viewer-capabilities <feature> view <id>` (e.g. `voice-bots`,
 `automators`, `call-queues`, `conditional-routers`, `routing-tables`,
 `lead-reactors`, `tracking-sources`) → booleans `read/create/update`, or
@@ -246,7 +248,7 @@ whole response object). `--json` prints machine-readable output.
 | `CTM_NOT_FOUND` on the account id | Wrong id — that's the SF Account, not the CTM account | Use the CTM sub-account id (`resolve-ctm`) |
 | Config reads return tiny/odd numbers for the named account | You passed the **agency** id, which is a different CTM account | `resolve-ctm --id <agency>` → use the sub-account id |
 | Agency has >1 sub-account and project doesn't name one | SF Project doesn't carry the sub-account id | `ctm accounts list --agency-id <agency>`; match the project/account name; check each and report per account |
-| `ctm account view` fails on `currentBalance` | CLI 0.6.1 older than live schema | Use `ctm account agency view` + `ctm accounts list --agency-id` |
+| `ctm account view` fails on `currentBalance` | CLI 0.6.1 older than live schema | Update the CLI (`curl -fsSL https://cli.ctm.com/install.sh \| sh`, fix PATH shadowing); or use `ctm account agency view` + `ctm accounts list --agency-id` |
 | Project name differs from Account name | Brand name vs legal entity | Same account id; note both, don't invent a second customer |
 | `ctm` not found | CLI not on PATH | You install it: `curl -fsSL https://cli.ctm.com/install.sh \| sh` (public repo https://github.com/calltracking/ctm-cli) or `brew install calltracking/tap/ctm`, then run `ctm auth login`; still give the Salesforce half |
 | No `Onboarding__c` rows | No paid project now (maybe historical) | Check `Legacy_Project__c`; report "no paid project" |
